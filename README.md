@@ -114,3 +114,50 @@ File uploads are stored in Amazon S3.
 **Madhan**
 
 AWS Cloud Engineering Portfolio Project.
+
+
+
+
+## AWS Architecture
+
+The application uses a highly available and scalable AWS architecture.
+
+### AWS Services
+- Amazon EC2 – Runs the FastAPI backend.
+- Application Load Balancer – Distributes incoming traffic.
+- Auto Scaling Group – Maintains EC2 instance capacity.
+- Amazon RDS PostgreSQL – Stores application data.
+- Amazon S3 – Stores uploaded files.
+- IAM Role – Provides secure AWS permissions.
+- Amazon CloudWatch – Monitors AWS resources.
+- Amazon SNS – Sends alarm notifications.
+
+
+### Architecture Diagram
+
+```mermaid
+flowchart TD
+    U[Users / Internet] --> ALB[Application Load Balancer]
+    ALB --> TG[Target Group]
+
+    TG --> EC2A[EC2 Instance 1 - AZ 2a]
+    TG --> EC2B[EC2 Instance 2 - AZ 2b]
+
+    EC2A --> RDS[(Amazon RDS PostgreSQL)]
+    EC2B --> RDS
+
+    EC2A --> S3[(Amazon S3)]
+    EC2B --> S3
+
+    EC2A --> CW[CloudWatch]
+    EC2B --> CW
+    ALB --> CW
+    RDS --> CW
+
+    CW --> SNS[Email Notifications - SNS]
+    
+    ASG[Auto Scaling Group] -. Manages .-> EC2A
+    ASG -. Manages .-> EC2B
+```
+
+
